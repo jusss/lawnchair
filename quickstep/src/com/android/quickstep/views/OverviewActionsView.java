@@ -304,7 +304,7 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
     private void updateForIsTablet() {
         assert mDp != null;
         // Update flags to see if split button should be hidden.
-        updateSplitButtonHiddenFlags(FLAG_SMALL_SCREEN_HIDE_SPLIT, !mDp.getDeviceProperties().isTablet());
+        updateSplitButtonHiddenFlags(FLAG_SMALL_SCREEN_HIDE_SPLIT, !mDp.isGridOverview());
         updateActionButtonsVisibility();
     }
 
@@ -415,7 +415,7 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
             return 0;
         }
 
-        if (mDp.getDeviceProperties().isTablet() && enableGridOnlyOverview()) {
+        if (mDp.isGridOverview() && enableGridOnlyOverview()) {
             return mDp.getTaskbarProfile().getStashedTaskbarHeight();
         }
 

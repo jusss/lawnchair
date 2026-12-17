@@ -156,7 +156,7 @@ constructor(
 
     val isGridTask: Boolean
         /** Returns whether the task is part of overview grid and not being focused. */
-        get() = container.deviceProfile.getDeviceProperties().isTablet && !isLargeTile
+        get() = container.deviceProfile.isGridOverview() && !isLargeTile
 
     val isRunningTask: Boolean
         get() = this === recentsView?.runningTaskView
@@ -684,7 +684,7 @@ constructor(
         } else {
             val thumbnailTopMargin =
                 container.deviceProfile.overviewProfile.taskThumbnailTopMarginPx
-            if (container.deviceProfile.getDeviceProperties().isTablet) {
+            if (container.deviceProfile.isGridOverview()) {
                 pivotX =
                     (if (layoutDirection == LAYOUT_DIRECTION_RTL) 0 else right - left).toFloat()
                 pivotY = thumbnailTopMargin.toFloat()
@@ -1128,7 +1128,7 @@ constructor(
         val boxTranslationY: Float
         val expectedWidth: Int
         val expectedHeight: Int
-        if (container.deviceProfile.getDeviceProperties().isTablet) {
+        if (container.deviceProfile.isGridOverview()) {
             val boxWidth: Int
             val boxHeight: Int
 
@@ -1628,7 +1628,7 @@ constructor(
             return true
         }
         if (
-            !container.deviceProfile.getDeviceProperties().isTablet && !recentsView.isClearAllHidden
+            !container.deviceProfile.isGridOverview() && !recentsView.isClearAllHidden
         ) {
             recentsView.snapToPage(recentsView.indexOfChild(this))
             return false
@@ -1665,7 +1665,7 @@ constructor(
             } else {
                 TaskMenuView.showForTask(menuContainer) { recentsView.setTaskBorderEnabled(true) }
             }
-        } else if (container.deviceProfile.getDeviceProperties().isTablet) {
+        } else if (container.deviceProfile.isGridOverview()) {
             val alignedOptionIndex =
                 if (
                     recentsView.isOnGridBottomRow(menuContainer.taskView) &&

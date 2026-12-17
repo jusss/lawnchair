@@ -2787,7 +2787,7 @@ public abstract class AbsSwipeUpHandler<
 
     // Scaling of RecentsView during quick switch based on amount of recents scroll
     private float getScaleProgressDueToScroll() {
-        if (mContainer == null || !mContainer.getDeviceProfile().getDeviceProperties().isTablet() || mRecentsView == null
+        if (mContainer == null || !mContainer.getDeviceProfile().isGridOverview() || mRecentsView == null
                 || !shouldLinkRecentsViewScroll()) {
             return 0;
         }

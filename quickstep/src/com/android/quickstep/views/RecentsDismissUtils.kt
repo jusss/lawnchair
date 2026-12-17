@@ -447,8 +447,7 @@ constructor(
                     isClearAllHidden &&
                         !(mContainer as ActivityContext)
                             .getDeviceProfile()
-                            .deviceProperties
-                            .isTablet
+                            .isGridOverview()
                 ) {
                     actionsView.updateDisabledFlags(OverviewActionsView.DISABLED_SCROLLING, false)
                 }
@@ -1304,8 +1303,7 @@ constructor(
                     isClearAllHidden &&
                         !(mContainer as ActivityContext)
                             .getDeviceProfile()
-                            .deviceProperties
-                            .isTablet
+                            .isGridOverview()
                 ) {
                     actionsView.updateDisabledFlags(OverviewActionsView.DISABLED_SCROLLING, false)
                 }
