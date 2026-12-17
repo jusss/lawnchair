@@ -214,7 +214,7 @@ public final class TaskViewUtils {
         Context context = v.getContext();
         BaseActivity baseActivity = BaseActivity.fromContext(context);
         DeviceProfile dp = baseActivity.getDeviceProfile();
-        boolean showAsGrid = dp.isTablet;
+        boolean showAsGrid = dp.isGridOverview();
         boolean parallaxCenterAndAdjacentTask = taskIndex != recentsView.getCurrentPage();
         int taskRectTranslationPrimary = recentsView.getScrollOffset(taskIndex);
         int taskRectTranslationSecondary = showAsGrid ? (int) v.getGridTranslationY() : 0;

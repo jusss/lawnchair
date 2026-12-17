@@ -154,7 +154,7 @@ public class OverviewState extends LauncherState {
 
     @Override
     public boolean displayOverviewTasksAsGrid(DeviceProfile deviceProfile) {
-        return deviceProfile.isTablet;
+        return deviceProfile.isGridOverview();
     }
 
     @Override

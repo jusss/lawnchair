@@ -292,7 +292,7 @@ public interface TaskShortcutFactory {
             final PagedOrientationHandler orientationHandler = recentsView.getPagedOrientationHandler();
 
             boolean notEnoughTasksToSplit = recentsView.getTaskViewCount() < 2;
-            boolean isFocusedTask = deviceProfile.isTablet && taskView.isFocusedTask();
+            boolean isFocusedTask = deviceProfile.isGridOverview() && taskView.isFocusedTask();
             boolean isTaskInExpectedScrollPosition = recentsView
                     .isTaskInExpectedScrollPosition(recentsView.indexOfChild(taskView));
             boolean isTaskSplitNotSupported = !task.isDockable ||

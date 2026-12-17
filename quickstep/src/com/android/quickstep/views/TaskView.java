@@ -1147,7 +1147,7 @@ public class TaskView extends FrameLayout implements Reusable {
             return true;
         }
 
-        if (!mActivity.getDeviceProfile().isTablet
+        if (!mActivity.getDeviceProfile().isGridOverview()
                 && !getRecentsView().isClearAllHidden()) {
             getRecentsView().snapToPage(getRecentsView().indexOfChild(this));
             return false;
@@ -1161,7 +1161,7 @@ public class TaskView extends FrameLayout implements Reusable {
     protected boolean showTaskMenuWithContainer(IconView iconView) {
         TaskIdAttributeContainer menuContainer = mTaskIdAttributeContainer[iconView == mIconView ? 0 : 1];
         DeviceProfile dp = mActivity.getDeviceProfile();
-        if (dp.isTablet) {
+        if (dp.isGridOverview()) {
             int alignedOptionIndex = 0;
             if (getRecentsView().isOnGridBottomRow(menuContainer.getTaskView()) && dp.isLandscape) {
                 if (FeatureFlags.ENABLE_GRID_ONLY_OVERVIEW.get()) {
@@ -1247,7 +1247,7 @@ public class TaskView extends FrameLayout implements Reusable {
      */
     public boolean isGridTask() {
         DeviceProfile deviceProfile = mActivity.getDeviceProfile();
-        return deviceProfile.isTablet && !isFocusedTask();
+        return deviceProfile.isGridOverview() && !isFocusedTask();
     }
 
     /** Whether this task view represents the desktop */
@@ -1353,7 +1353,7 @@ public class TaskView extends FrameLayout implements Reusable {
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         super.onLayout(changed, left, top, right, bottom);
-        if (mActivity.getDeviceProfile().isTablet) {
+        if (mActivity.getDeviceProfile().isGridOverview()) {
             setPivotX(getLayoutDirection() == LAYOUT_DIRECTION_RTL ? 0 : right - left);
             setPivotY(mSnapshotView.getTop());
         } else {
@@ -1401,10 +1401,10 @@ public class TaskView extends FrameLayout implements Reusable {
     }
 
     private void applyScale() {
-        /* This is now only for grid mode on tablets. Unconditionally calling this breaks
+        /* This is now only for grid mode. Unconditionally calling this breaks
          * our overview scrolling animation. Block this method, otherwise we have to
          * introduce a multivalue scale fusion class to handle this. */
-        if (!mActivity.getDeviceProfile().isTablet)
+        if (!mActivity.getDeviceProfile().isGridOverview())
             return;
 
         float scale = 1;
@@ -1778,7 +1778,7 @@ public class TaskView extends FrameLayout implements Reusable {
         int expectedWidth;
         int expectedHeight;
         DeviceProfile deviceProfile = mActivity.getDeviceProfile();
-        if (deviceProfile.isTablet) {
+        if (deviceProfile.isGridOverview()) {
             final int thumbnailPadding = deviceProfile.overviewTaskThumbnailTopMarginPx;
             final Rect lastComputedTaskSize = getRecentsView().getLastComputedTaskSize();
             final int taskWidth = lastComputedTaskSize.width();

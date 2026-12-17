@@ -39,6 +39,7 @@ import com.android.launcher3.LauncherState;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.anim.AnimatorPlaybackController;
 import com.android.launcher3.anim.PendingAnimation;
+import com.android.launcher3.config.FeatureFlags;
 import com.android.launcher3.statemanager.StateManager;
 import com.android.launcher3.statemanager.StatefulActivity;
 import com.android.launcher3.states.StateAnimationConfig;
@@ -61,6 +62,7 @@ public class AnimatorControllerWithResistance {
                 FROM_APP(0.75f, 0.5f, 1f, false),
                 FROM_APP_TO_ALL_APPS(1f, 0.6f, 0.8f, false),
                 FROM_APP_TABLET(1f, 0.7f, 1f, true),
+                FROM_APP_TABLET_GRID_ONLY(1f, 1f, 1f, true),
                 FROM_APP_TO_ALL_APPS_TABLET(1f, 0.5f, 0.5f, false),
                 FROM_OVERVIEW(1f, 0.75f, 0.5f, false);
 
@@ -321,12 +323,16 @@ public class AnimatorControllerWithResistance {
                                 resistanceParams = recentsOrientedState.getActivityInterface()
                                                 .allowAllAppsFromOverview()
                                                                 ? RecentsResistanceParams.FROM_APP_TO_ALL_APPS_TABLET
-                                                                : RecentsResistanceParams.FROM_APP_TABLET;
+                                                                : FeatureFlags.ENABLE_GRID_ONLY_OVERVIEW.get()
+                                                                                ? RecentsResistanceParams.FROM_APP_TABLET_GRID_ONLY
+                                                                                : RecentsResistanceParams.FROM_APP_TABLET;
                         } else {
                                 resistanceParams = recentsOrientedState.getActivityInterface()
                                                 .allowAllAppsFromOverview()
                                                                 ? RecentsResistanceParams.FROM_APP_TO_ALL_APPS
-                                                                : RecentsResistanceParams.FROM_APP;
+                                                                : FeatureFlags.ENABLE_GRID_ONLY_OVERVIEW.get()
+                                                                                ? RecentsResistanceParams.FROM_APP_TABLET_GRID_ONLY
+                                                                                : RecentsResistanceParams.FROM_APP;
                         }
                 }
 

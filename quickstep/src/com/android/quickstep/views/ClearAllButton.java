@@ -255,7 +255,7 @@ public class ClearAllButton extends Button {
      */
     private float getOriginalTranslationY() {
         DeviceProfile deviceProfile = mActivity.getDeviceProfile();
-        if (deviceProfile.isTablet) {
+        if (deviceProfile.isGridOverview()) {
             if (ENABLE_GRID_ONLY_OVERVIEW.get()) {
                 return (getRecentsView().getLastComputedTaskSize().height()
                         + deviceProfile.overviewTaskThumbnailTopMarginPx) / 2.0f

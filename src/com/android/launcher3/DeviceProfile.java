@@ -1972,10 +1972,18 @@ public class DeviceProfile {
 
     /** Gets the space that the overview actions will take, including bottom margin. */
     public int getOverviewActionsClaimedSpace() {
-        int overviewActionsSpace = isTablet
+        int overviewActionsSpace = FeatureFlags.ENABLE_GRID_ONLY_OVERVIEW.get()
                 ? 0
                 : (overviewActionsTopMarginPx + overviewActionsHeight);
         return overviewActionsSpace + getOverviewActionsClaimedSpaceBelow();
+    }
+
+    /**
+     * Returns whether the overview should be laid out as a grid. This is true on tablets and on
+     * any device when the grid-only overview is enabled.
+     */
+    public boolean isGridOverview() {
+        return isTablet || FeatureFlags.ENABLE_GRID_ONLY_OVERVIEW.get();
     }
 
     /**
